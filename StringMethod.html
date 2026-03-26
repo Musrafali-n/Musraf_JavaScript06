@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //  Task 1: Username Formatter
+        function formatUsername(input) {
+            return input.trim().toUpperCase().replace(/\s+/g, "_");
+        }
+        console.log("Task 1:", formatUsername(" naveen kumar "));
+        
+        //  Task 2: Email Validator
+        function validateEmail(email) {
+            return (email.includes("@") && email.endsWith(".com"))
+                ? "Valid Email"
+                : "Invalid Email";
+        }
+        console.log("Task 2:", validateEmail("test@gmail.com"));
+
+        //  Task 3: Word Counter
+        function wordCount(str) {
+            return str.trim().split(/\s+/).length;
+        }
+        console.log("Task 3:", wordCount("javascript is very powerful language"));
+
+        //  Task 4: Replace Second Word Only
+        function replaceSecondWord(str) {
+            let words = str.split(" ");
+            if (words.length > 1) {
+                words[1] = "javascript";
+            }
+            return words.join(" ");
+        }
+        console.log("Task 4:", replaceSecondWord("python python developer"));
+
+        //  Task 5: Password Strength Checker
+        function checkPassword(password) {
+            let hasUpper = /[A-Z]/.test(password);
+            let hasLower = /[a-z]/.test(password);
+            let hasNumber = /[0-9]/.test(password);
+            let isLongEnough = password.length >= 8;
+
+            return (hasUpper && hasLower && hasNumber && isLongEnough)
+                ? "Strong"
+                : "Weak";
+        }
+        console.log("Task 5:", checkPassword("Test1234"));
+
+        //  Task 6: Reverse String
+        function reverseString(str) {
+            return str.split("").reverse().join("");
+        }
+        console.log("Task 6:", reverseString("hello"));
+
+        //  Task 7: Find Day of Birth
+        function findDay(year, month, date) {
+            if (month < 1 || month > 12) return "Invalid Month";
+            if (date < 1 || date > 31) return "Invalid Date";
+
+            const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            let d = new Date(year, month - 1, date);
+
+            return `You were born on ${days[d.getDay()]}`;
+        }
+        console.log("Task 7:", findDay(2000, 5, 15));
+
+        //  Task 8: Live Digital Clock
+        function startClock() {
+            setInterval(() => {
+                let now = new Date();
+                console.log("Clock:", now.toLocaleTimeString());
+            }, 1000);
+        }
+        startClock();
+
+        //  Task 9: Date Difference
+        function dateDifference(date1, date2) {
+            let d1 = new Date(date1);
+            let d2 = new Date(date2);
+
+            let diff = Math.abs(d2 - d1);
+            return Math.ceil(diff / (1000 * 60 * 60 * 24));
+        }
+        console.log("Task 9:", dateDifference("2024-01-01", "2024-01-10"));
+
+        //  Task 10: Character Frequency
+        function charFrequency(str) {
+            let result = {};
+
+            for (let char of str) {
+                result[char] = (result[char] || 0) + 1;
+            }
+
+            return result;
+        }
+        console.log("Task 10:", charFrequency("javascript"));
+    </script>
+</body>
+
+</html>
